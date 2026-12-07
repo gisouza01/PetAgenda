@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar — PetAgenda</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'agenda/css/style.css' %}">
+</head>
+<body class="fundo-login">
+  <div class="cartao-login">
+    <img src="{% static 'agenda/img/logo.png' %}" alt="PetAgenda" class="logo-login">
+    <p class="slogan">Seu pet sempre em boas mãos.</p>
+    <form method="post">
+      {% csrf_token %}
+      {% if form.errors %}<div class="alerta alerta-error">Usuário ou senha incorretos.</div>{% endif %}
+      <label for="id_username">Usuário</label>
+      <input type="text" name="username" id="id_username" required autofocus>
+      <label for="id_password">Senha</label>
+      <input type="password" name="password" id="id_password" required>
+      <button class="botao botao-cheio">Entrar</button>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{% extends 'agenda/base.html' %}
+{% block conteudo %}
+<div class="titulo-linha">
+  <h1>Atendimentos</h1>
+  <a class="botao" href="{% url 'atendimento_novo' %}">+ Novo atendimento</a>
+</div>
+
+<form class="filtros" method="get">
+  <div class="campo-filtro"><label>Pet</label>{{ form.pet }}</div>
+  <div class="campo-filtro"><label>Serviço</label>{{ form.tipo }}</div>
+  <div class="campo-filtro"><label>Status</label>{{ form.status }}</div>
+  <div class="campo-filtro"><label>De</label>{{ form.inicio }}</div>
+  <div class="campo-filtro"><label>Até</label>{{ form.fim }}</div>
+  <button class="botao">Filtrar</button>
+  <a class="botao botao-claro" href="{% url 'atendimento_lista' %}">Limpar</a>
+</form>
+{% if form.errors %}<div class="alerta alerta-error">{{ form.non_field_errors }} Verifique os filtros informados.</div>{% endif %}
+
+<div class="cartao tabela-rolagem">
+  {% if atendimentos %}
+    {% include 'agenda/_tabela_atendimentos.html' with mostrar_pet=True %}
+  {% else %}<p class="vazio">Nenhum atendimento encontrado.</p>{% endif %}
+</div>
+{% endblock %}

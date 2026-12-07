@@ -1,0 +1,29 @@
+{% extends 'agenda/base.html' %}
+{% block conteudo %}
+<div class="titulo-linha">
+  <h1>🐾 {{ pet.nome }}</h1>
+  <div>
+    <a class="botao botao-claro" href="{% url 'pet_editar' pet.pk %}">Editar</a>
+    <a class="botao" href="{% url 'atendimento_novo' %}?pet={{ pet.pk }}">+ Novo atendimento</a>
+  </div>
+</div>
+
+<div class="cartao">
+  <dl class="detalhes">
+    <dt>Espécie</dt><dd>{{ pet.especie }}</dd>
+    <dt>Raça</dt><dd>{{ pet.raca|default:"—" }}</dd>
+    <dt>Sexo</dt><dd>{{ pet.get_sexo_display }}</dd>
+    <dt>Nascimento</dt><dd>{{ pet.data_nascimento|date:"d/m/Y"|default:"—" }}</dd>
+    <dt>Responsável</dt><dd>{{ pet.responsavel.nome }} — {{ pet.responsavel.telefone }}</dd>
+    <dt>Observações</dt><dd>{{ pet.observacoes|default:"—" }}</dd>
+  </dl>
+</div>
+
+<div class="cartao tabela-rolagem">
+  <h2>Histórico de atendimentos</h2>
+  {% if atendimentos %}
+    {% include 'agenda/_tabela_atendimentos.html' with mostrar_pet=False %}
+  {% else %}<p class="vazio">Este pet ainda não possui atendimentos.</p>{% endif %}
+</div>
+<a href="{% url 'pet_lista' %}">← Voltar para pets</a>
+{% endblock %}

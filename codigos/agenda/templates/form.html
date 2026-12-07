@@ -1,0 +1,68 @@
+{% extends 'agenda/base.html' %}
+{% block conteudo %}
+<h1>{{ titulo }}</h1>
+<div class="cartao cartao-form">
+  <form method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alerta alerta-error">{{ form.non_field_errors }}</div>{% endif %}
+    {% for campo in form %}
+      <div class="campo">
+        <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+        {{ campo }}
+        {% if campo.name == 'raca' %}<small id="dica-raca">Para cães, a lista vem da Dog CEO API. Você também pode digitar a raça.</small>{% endif %}
+        {% for erro in campo.errors %}<small class="erro">{{ erro }}</small>{% endfor %}
+      </div>
+    {% endfor %}
+    {% if e_pet %}
+      <datalist id="lista-racas"></datalist>
+    {% endif %}
+    <div class="acoes">
+      <button class="botao">Salvar</button>
+      <a class="botao botao-claro" href="{% url voltar %}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}{% if e_pet %}
+<script>
+  const especie = document.getElementById('id_especie');
+  const raca = document.getElementById('id_raca');
+  const dica = document.getElementById('dica-raca');
+  const lista = document.getElementById('lista-racas');
+  let carregou = false;
+
+  // Pede ao nosso servidor (/api/racas/) a lista de raças da Dog CEO API
+  async function carregarRacas() {
+    carregou = true;
+    dica.textContent = 'Carregando raças...';
+    try {
+      const resposta = await fetch('/api/racas/');
+      const dados = await resposta.json();
+      if (!dados.disponivel) throw new Error('API fora do ar');
+      dados.racas.forEach(function (nome) {
+        const opcao = document.createElement('option');
+        opcao.value = nome;
+        lista.appendChild(opcao);
+      });
+      dica.textContent = 'Escolha uma raça da lista (Dog CEO API) ou digite.';
+    } catch (erro) {
+      // Se a API falhar, o cadastro continua normalmente com a raça digitada
+      dica.textContent = 'Não foi possível carregar as raças. Digite a raça manualmente.';
+      dica.className = 'erro';
+    }
+  }
+
+  function atualizarRaca() {
+    const cachorro = especie.value === 'Cachorro';
+    if (cachorro) {
+      raca.setAttribute('list', 'lista-racas');
+      if (!carregou) carregarRacas();
+    } else {
+      raca.removeAttribute('list');
+    }
+    dica.style.display = cachorro ? 'block' : 'none';
+  }
+  especie.addEventListener('change', atualizarRaca);
+  atualizarRaca();
+</script>
+{% endif %}{% endblock %}

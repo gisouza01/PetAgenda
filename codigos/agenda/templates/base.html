@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}PetAgenda{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'agenda/css/style.css' %}">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a href="{% url 'home' %}"><img src="{% static 'agenda/img/logo.png' %}" alt="PetAgenda" class="logo"></a>
+      <button class="menu-botao" id="menu-botao" aria-label="Abrir menu">☰</button>
+      <nav class="menu" id="menu">
+        <a href="{% url 'home' %}">Início</a>
+        <a href="{% url 'pet_lista' %}">Pets</a>
+        <a href="{% url 'responsavel_lista' %}">Responsáveis</a>
+        <a href="{% url 'atendimento_lista' %}">Atendimentos</a>
+        <a href="{% url 'relatorio' %}">Relatórios</a>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="link-sair">Sair ({{ user.username }})</button>
+        </form>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteudo">
+    {% for m in messages %}
+      <div class="alerta alerta-{{ m.tags }}">{{ m }}</div>
+    {% endfor %}
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  <footer class="rodape">PetAgenda — Seu pet sempre em boas mãos.</footer>
+  <script src="{% static 'agenda/js/app.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

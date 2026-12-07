@@ -1,0 +1,38 @@
+{% extends 'agenda/base.html' %}
+{% block conteudo %}
+<div class="titulo-linha">
+  <h1>Pets</h1>
+  <a class="botao" href="{% url 'pet_novo' %}">+ Novo pet</a>
+</div>
+
+<form class="filtros" method="get">
+  <input type="text" name="q" value="{{ busca }}" placeholder="Buscar por pet, raça ou responsável">
+  <select name="especie">
+    <option value="">Todas as espécies</option>
+    {% for valor, nome in especies %}
+      <option value="{{ valor }}" {% if valor == especie %}selected{% endif %}>{{ nome }}</option>
+    {% endfor %}
+  </select>
+  <button class="botao">Filtrar</button>
+</form>
+
+<div class="cartao tabela-rolagem">
+  {% if pets %}
+  <table>
+    <tr><th>Nome</th><th>Espécie</th><th>Raça</th><th>Sexo</th><th>Responsável</th><th>Ações</th></tr>
+    {% for p in pets %}
+    <tr>
+      <td><a href="{% url 'pet_detalhe' p.pk %}">{{ p.nome }}</a></td>
+      <td>{{ p.especie }}</td><td>{{ p.raca|default:"—" }}</td><td>{{ p.get_sexo_display }}</td>
+      <td>{{ p.responsavel.nome }}</td>
+      <td class="acoes-tabela">
+        <a href="{% url 'pet_detalhe' p.pk %}">Ver</a>
+        <a href="{% url 'pet_editar' p.pk %}">Editar</a>
+        <a class="perigo" href="{% url 'pet_excluir' p.pk %}">Excluir</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="vazio">Nenhum pet encontrado.</p>{% endif %}
+</div>
+{% endblock %}

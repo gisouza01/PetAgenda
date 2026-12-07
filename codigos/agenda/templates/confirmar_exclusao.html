@@ -1,0 +1,12 @@
+{% extends 'agenda/base.html' %}
+{% block conteudo %}
+<div class="cartao cartao-form">
+  <h1>Confirmar exclusão</h1>
+  <p>Deseja realmente excluir <strong>{{ objeto }}</strong>? Esta ação não pode ser desfeita.</p>
+  <form method="post" class="acoes">
+    {% csrf_token %}
+    <button class="botao botao-perigo">Sim, excluir</button>
+    <a class="botao botao-claro" href="{% url voltar %}">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

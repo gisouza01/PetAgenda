@@ -1,0 +1,32 @@
+{% extends 'agenda/base.html' %}
+{% block conteudo %}
+<h1>Olá! 🐾</h1>
+<p class="subtitulo">Resumo do PetAgenda</p>
+
+<div class="grade">
+  <a class="cartao numero" href="{% url 'pet_lista' %}"><span>{{ total_pets }}</span>Pets</a>
+  <a class="cartao numero" href="{% url 'responsavel_lista' %}"><span>{{ total_responsaveis }}</span>Responsáveis</a>
+  <a class="cartao numero" href="{% url 'atendimento_lista' %}"><span>{{ total_atendimentos }}</span>Atendimentos</a>
+  <a class="cartao numero" href="{% url 'atendimento_lista' %}?status=Agendado"><span>{{ total_agendados }}</span>Agendados</a>
+</div>
+
+<div class="cartao">
+  <h2>Próximos atendimentos</h2>
+  {% if proximos %}
+  <div class="tabela-rolagem"><table>
+    <tr><th>Data</th><th>Horário</th><th>Pet</th><th>Serviço</th></tr>
+    {% for a in proximos %}
+    <tr><td>{{ a.data|date:"d/m/Y" }}</td><td>{{ a.horario|time:"H:i" }}</td>
+        <td><a href="{% url 'pet_detalhe' a.pet.pk %}">{{ a.pet.nome }}</a></td><td>{{ a.tipo }}</td></tr>
+    {% endfor %}
+  </table></div>
+  {% else %}
+    <p class="vazio">Nenhum atendimento agendado.</p>
+  {% endif %}
+  <div class="acoes">
+    <a class="botao" href="{% url 'atendimento_novo' %}">+ Novo atendimento</a>
+    <a class="botao botao-claro" href="{% url 'pet_novo' %}">+ Novo pet</a>
+    <a class="botao botao-claro" href="{% url 'responsavel_novo' %}">+ Novo responsável</a>
+  </div>
+</div>
+{% endblock %}

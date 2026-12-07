@@ -1,0 +1,52 @@
+{% extends 'agenda/base.html' %}
+{% block conteudo %}
+<h1>Relatórios</h1>
+
+<form class="filtros" method="get">
+  <div class="campo-filtro"><label>De</label>{{ form.inicio }}</div>
+  <div class="campo-filtro"><label>Até</label>{{ form.fim }}</div>
+  <div class="campo-filtro"><label>Serviço</label>{{ form.tipo }}</div>
+  <div class="campo-filtro"><label>Status</label>{{ form.status }}</div>
+  <button class="botao">Gerar relatório</button>
+  <a class="botao botao-claro" href="{% url 'relatorio' %}">Limpar</a>
+</form>
+{% if form.errors %}<div class="alerta alerta-error">{{ form.non_field_errors }} Verifique os filtros informados.</div>{% endif %}
+
+{% if dados %}
+<div class="grade">
+  <div class="cartao numero"><span>{{ dados.total }}</span>Atendimentos</div>
+  <div class="cartao numero"><span>{{ dados.cancelados }}</span>Cancelamentos</div>
+  <div class="cartao numero"><span>{{ total_pets }}</span>Pets cadastrados</div>
+</div>
+
+{% if dados.total == 0 %}
+  <div class="cartao"><p class="vazio">Nenhum atendimento encontrado para os filtros escolhidos.</p></div>
+{% else %}
+<div class="grade-2">
+  <div class="cartao">
+    <h2>Por status</h2>
+    {% for nome, qtd in dados.por_status %}
+      <div class="barra-linha"><span>{{ nome }}</span>
+        <div class="barra"><div style="width: {% widthratio qtd dados.total 100 %}%"></div></div><b>{{ qtd }}</b></div>
+    {% endfor %}
+  </div>
+  <div class="cartao">
+    <h2>Por serviço</h2>
+    {% for nome, qtd in dados.por_tipo %}
+      <div class="barra-linha"><span>{{ nome }}</span>
+        <div class="barra"><div style="width: {% widthratio qtd dados.total 100 %}%"></div></div><b>{{ qtd }}</b></div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endif %}
+
+<div class="cartao">
+  <h2>Pets por espécie</h2>
+  {% for especie, qtd in pets_por_especie %}
+    <div class="barra-linha"><span>{{ especie }}</span>
+      <div class="barra"><div style="width: {% widthratio qtd total_pets 100 %}%"></div></div><b>{{ qtd }}</b></div>
+  {% empty %}<p class="vazio">Nenhum pet cadastrado.</p>{% endfor %}
+</div>
+<button class="botao botao-claro" onclick="window.print()">🖨 Imprimir</button>
+{% endblock %}

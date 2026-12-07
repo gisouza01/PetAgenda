@@ -1,0 +1,19 @@
+<table>
+  <tr><th>Data</th><th>Horário</th>{% if mostrar_pet %}<th>Pet</th>{% endif %}<th>Serviço</th><th>Status</th><th>Ações</th></tr>
+  {% for a in atendimentos %}
+  <tr>
+    <td>{{ a.data|date:"d/m/Y" }}</td><td>{{ a.horario|time:"H:i" }}</td>
+    {% if mostrar_pet %}<td><a href="{% url 'pet_detalhe' a.pet.pk %}">{{ a.pet.nome }}</a></td>{% endif %}
+    <td>{{ a.tipo }}{% if a.descricao %}<br><small>{{ a.descricao }}</small>{% endif %}</td>
+    <td><span class="selo selo-{{ a.status|slugify }}">{{ a.status }}</span></td>
+    <td class="acoes-tabela">
+      {% if a.status == 'Agendado' %}
+        <form method="post" action="{% url 'atendimento_status' a.pk 'concluir' %}">{% csrf_token %}<button>Concluir</button></form>
+        <form method="post" action="{% url 'atendimento_status' a.pk 'cancelar' %}">{% csrf_token %}<button class="perigo">Cancelar</button></form>
+      {% endif %}
+      <a href="{% url 'atendimento_editar' a.pk %}">Editar</a>
+      <a class="perigo" href="{% url 'atendimento_excluir' a.pk %}">Excluir</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>

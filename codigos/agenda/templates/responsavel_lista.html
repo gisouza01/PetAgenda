@@ -1,0 +1,29 @@
+{% extends 'agenda/base.html' %}
+{% block conteudo %}
+<div class="titulo-linha">
+  <h1>Responsáveis</h1>
+  <a class="botao" href="{% url 'responsavel_novo' %}">+ Novo responsável</a>
+</div>
+
+<form class="filtros" method="get">
+  <input type="text" name="q" value="{{ busca }}" placeholder="Buscar por nome ou telefone">
+  <button class="botao">Buscar</button>
+</form>
+
+<div class="cartao tabela-rolagem">
+  {% if responsaveis %}
+  <table>
+    <tr><th>Nome</th><th>Telefone</th><th>E-mail</th><th>Pets</th><th>Ações</th></tr>
+    {% for r in responsaveis %}
+    <tr>
+      <td>{{ r.nome }}</td><td>{{ r.telefone }}</td><td>{{ r.email|default:"—" }}</td><td>{{ r.pets.count }}</td>
+      <td class="acoes-tabela">
+        <a href="{% url 'responsavel_editar' r.pk %}">Editar</a>
+        <a class="perigo" href="{% url 'responsavel_excluir' r.pk %}">Excluir</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="vazio">Nenhum responsável encontrado.</p>{% endif %}
+</div>
+{% endblock %}
